@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070b" />
+  <meta name="description" content="Cotizador interactivo de RealStudio Publicidad Medellín. Configura tus servicios y envía tu cotización por WhatsApp." />
+  <title>RealStudio Publicidad Medellín | Cotizador interactivo</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RealStudio" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta property="og:title" content="RealStudio Publicidad Medellín | Cotizador" />
+  <meta property="og:description" content="Cotiza servicios de publicidad, diseño, contenido y producción con RealStudio." />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="RealStudio Publicidad Medellín">
+        <div class="brand-main"><span class="brand-crown">♛</span><span class="brand-real">Real</span><span class="brand-studio">Studio</span></div>
+        <div class="brand-sub">PUBLICIDAD MEDELLÍN</div>
+      </div>
+      <div class="brand-tagline">IDEAS QUE HACEN<br />CRECER TU MARCA</div>
+      <div class="benefits" aria-label="Beneficios de RealStudio">
+        <div class="benefit"><span class="symbol">♧</span><small>Creatividad<br />sin límites</small></div>
+        <div class="benefit"><span class="symbol">◎</span><small>Estrategia<br />real</small></div>
+        <div class="benefit"><span class="symbol">▥</span><small>Resultados<br />reales</small></div>
+        <div class="benefit"><span class="symbol">♡</span><small>Tu marca<br />nuestra pasión</small></div>
+      </div>
+      <div class="service-stamp">DISEÑO<br />FOTO<br />VIDEO<br />WEB<br />Y MÁS</div>
+    </header>
+
+    <section class="intro-row">
+      <div>
+        <div class="eyebrow">Cotizador oficial · RealStudio Publicidad Medellín</div>
+        <h1>Combos de un clic</h1>
+        <p class="intro-copy">Soluciones listas para <strong>impulsar tu marca</strong>. Elige un plan o crea tu cotización a la medida.</p>
+      </div>
+      <div class="secure-note"><b>✧</b> COTIZACIÓN PERSONALIZADA Y DIRECTA</div>
+    </section>
+
+    <main class="main-grid">
+      <section class="left-column" aria-label="Planes y catálogo de servicios">
+        <div class="section-heading">
+          <span class="heading-icon">★</span>
+          <div><h2>Combos de un clic</h2><p>Selecciona el plan que mejor se adapta a tus objetivos.</p></div>
+        </div>
+        <div class="packages" id="packages"></div>
+
+        <div class="services-head">
+          <div class="section-heading">
+            <span class="heading-icon" style="color:var(--cyan)">▣</span>
+            <div><h2>Crea tu cotización personalizada</h2><p>Selecciona los servicios y ajusta las cantidades.</p></div>
+          </div>
+          <label class="search-wrap"><span>⌕</span><input id="serviceSearch" type="search" placeholder="Buscar servicio..." autocomplete="off" aria-label="Buscar servicio" /></label>
+        </div>
+        <div class="category-filters" id="categoryFilters" aria-label="Filtrar servicios"></div>
+        <div class="service-list" id="serviceList" aria-live="polite"></div>
+      </section>
+
+      <aside class="right-column" aria-label="Datos y resumen de cotización">
+        <section class="panel panel-customer">
+          <div class="panel-inner">
+            <h2 class="panel-title"><span class="title-symbol">♟</span> Tus datos</h2>
+            <div class="field">
+              <label for="clientName">Nombre del cliente <span class="required">*</span></label>
+              <div class="input-shell"><span class="field-icon">♙</span><input id="clientName" type="text" placeholder="Ej.: Juan Pérez" maxlength="90" autocomplete="name" /></div>
+              <div class="field-error" id="clientNameError"></div>
+            </div>
+            <div class="field">
+              <label for="companyName">Nombre de la empresa</label>
+              <div class="input-shell"><span class="field-icon">▣</span><input id="companyName" type="text" placeholder="Ej.: Mi Empresa S.A.S." maxlength="100" autocomplete="organization" /></div>
+            </div>
+            <div class="field">
+              <label for="clientPhone">Número de WhatsApp <span class="required">*</span></label>
+              <div class="input-shell"><span class="field-icon">◉</span><input id="clientPhone" type="tel" placeholder="Ej.: 300 123 4567" maxlength="25" autocomplete="tel" inputmode="tel" /></div>
+              <div class="field-error" id="clientPhoneError"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-summary">
+          <div class="panel-inner">
+            <h2 class="panel-title"><span class="title-symbol">▤</span> Resumen de cotización</h2>
+            <div class="summary-list" id="summaryList" aria-live="polite"><div class="empty-summary">Aún no has agregado servicios.<br />Elige un combo o añade servicios del catálogo.</div></div>
+            <hr class="summary-divider" />
+            <div class="total-label">Total estimado</div>
+            <div class="total-value" id="totalValue">$0 <span>COP</span></div>
+            <div class="total-note">Los combos corresponden a un periodo mensual. Los servicios individuales se calculan por unidad. El total incluye un primer periodo mensual de los combos seleccionados.</div>
+            <button type="button" class="send-button" id="sendWhatsApp">
+              <span class="wa-icon">◉</span><span>Enviar cotización<br />por WhatsApp</span><span class="arrow">›</span>
+            </button>
+            <div class="trust-row">
+              <div class="trust-item"><span class="trust-icon">♧</span><small>Cotización<br />segura</small></div>
+              <div class="trust-item"><span class="trust-icon">ϟ</span><small>Respuesta<br />rápida</small></div>
+              <div class="trust-item"><span class="trust-icon">♡</span><small>Atención<br />personalizada</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="brand-poster" aria-label="Tu marca en otro nivel">
+          <div class="poster-kicker">RealStudio · Publicidad Medellín</div>
+          <div class="poster-title">Tu marca<br />en <span class="other">otro</span> <span class="level">nivel</span></div>
+          <div class="poster-sub">Estrategia · Diseño · Contenido · Resultados</div>
+          <svg class="city-art" viewBox="0 0 520 150" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d9ee" stop-opacity=".05"/><stop offset="1" stop-color="#08131e" stop-opacity=".95"/></linearGradient></defs>
+            <rect width="520" height="150" fill="url(#sky)" />
+            <g fill="#07101a" stroke="#0d6175" stroke-opacity=".65" stroke-width="1">
+              <path d="M0 150V75h35V48h8v27h23v-43h29v118z M90 150V65h30V28h8v37h21v-18h12v18h22v85z M180 150V49h20V10h28v39h17v-25h20v126z M265 150V80h30V43h10v37h17V19h31v131z M350 150V60h22V36h14v24h19V8h29v142z M430 150V76h31V52h17v24h18v74z"/>
+            </g>
+            <g fill="#f6db36" opacity=".8">
+              <rect x="12" y="89" width="4" height="5"/><rect x="25" y="89" width="4" height="5"/><rect x="47" y="99" width="4" height="5"/><rect x="105" y="83" width="4" height="5"/><rect x="132" y="78" width="4" height="5"/><rect x="195" y="62" width="4" height="5"/><rect x="211" y="83" width="4" height="5"/><rect x="237" y="66" width="4" height="5"/><rect x="280" y="94" width="4" height="5"/><rect x="324" y="56" width="4" height="5"/><rect x="366" y="80" width="4" height="5"/><rect x="403" y="49" width="4" height="5"/><rect x="449" y="91" width="4" height="5"/><rect x="488" y="95" width="4" height="5"/>
+            </g>
+            <path d="M0 142 Q100 128 180 140 T350 137 T520 141" stroke="#00d9ee" stroke-opacity=".45" fill="none" stroke-width="2"/>
+          </svg>
+          <div class="poster-location">Medellín</div>
+        </section>
+        <div class="quote-note">“La publicidad no es un gasto,<br />es una inversión en <strong>tu futuro</strong>”.</div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">Real<span>Studio</span> <small style="font-size:8px;letter-spacing:1.5px;display:block;color:#aab5c1">PUBLICIDAD MEDELLÍN</small></div>
+      <div class="footer-links"><span><b>✧</b> Creamos ideas</span><span><b>◇</b> Conectamos marcas</span><span><b>▥</b> Generamos resultados</span></div>
+      <div>MEDELLÍN · COLOMBIA<br /><span style="color:var(--cyan)">WhatsApp +57 302 220 52 42</span></div>
+    <button class="install-app-button" id="installAppButton" type="button">⇩ INSTALAR APP</button></footer>
+  </div>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+  <div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="success-modal">
+      <button class="close-success" id="closeSuccess" type="button" aria-label="Cerrar">×</button>
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <h2 id="successTitle">Estamos felices de que nos elijas</h2>
+      <p>De aquí en adelante estarás hablando con el diseñador para mejorar nuestra atención.</p>
+      <div class="success-thanks">¡GRACIAS!</div>
+      <p class="modal-caption">Tu cotización se ha preparado para continuar por WhatsApp con RealStudio Publicidad Medellín.</p>
+    </div>
+  </div>
+
+  <script defer src="./assets/js/app.js"></script>
+</body>
+</html>

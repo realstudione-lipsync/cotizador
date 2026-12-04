@@ -1,0 +1,4 @@
+RealStudio Cotizador WebApp
+Versión de paquete: 1.0.0
+Fecha de empaquetado: 2026-12-04
+Tipo: sitio estático + PWA instalable
